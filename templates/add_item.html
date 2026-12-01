@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}">
     <meta charset="UTF-8">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <div class="container">
     <h1>Add a New Item</h1>
 
     {% if message %}
@@ -68,5 +70,6 @@
     {% endif %}
 
     <p><a href="{{ url_for('home') }}">Back to Home</a></p>
+    </div>
 </body>
 </html>
