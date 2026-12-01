@@ -3,6 +3,7 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
+import socket
 from dotenv import load_dotenv
 
 from flask import (
@@ -32,6 +33,17 @@ from prototypes.photo_upload.photo_storage import FOLDER, get_path, save_photo
 from prototypes.ai_tagging.tag_test import error_message, get_photo_details
 
 app = Flask(__name__)
+
+def get_local_ip():
+    """Find this computer's address on the local network (e.g. 192.168.1.25)"""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("8.8.8.8", 80))  # doesn't send anything, just picks the network interface
+        return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    finally:
+        s.close()
 
 load_dotenv()
 
@@ -325,8 +337,14 @@ def download_location_qr(location_id):
         abort(404)
 
     # Build the URL that the QR code will contain
-    location_url = f"{request.url_root.rstrip('/')}/locations/{location_id}"
+    base_url = request.url_root.rstrip('/')
 
+    # A QR code pointing to localhost won't open on a phone, so use the computer's network address instead
+    if request.host.startswith(("127.0.0.1", "localhost")):
+        port = request.host.split(":")[1] if ":" in request.host else "80"
+        base_url = f"http://{get_local_ip()}:{port}"
+
+    location_url = f"{base_url}/locations/{location_id}"
     # Generate the QR code using our existing prototype
     with TemporaryDirectory() as temp_folder:
         qr_path = Path(temp_folder) / "location_qr.png"
@@ -504,4 +522,4 @@ def database_error(error):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0")
