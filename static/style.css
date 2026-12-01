@@ -214,3 +214,57 @@ header {
     white-space: nowrap;
     padding: 8px 14px;
 }
+
+
+/* Login, register, add item, and edit pages */
+.container {
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+.container h1 {
+    color: #263b50;
+    margin-top: 0;
+}
+
+.container label {
+    display: block;
+}
+
+.container input,
+.container textarea,
+.container select {
+    width: 100%;
+}
+
+.container img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .container {
+        margin: 16px 12px;
+        padding: 18px;
+    }
+
+    label {
+        display: block;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .logout {
+        position: static;
+        display: inline-block;
+        margin-top: 10px;
+    }
+}
