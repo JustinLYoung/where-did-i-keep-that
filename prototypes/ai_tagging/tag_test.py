@@ -16,7 +16,7 @@ Look at the main object in the photo and identify what it is.
 
 Return:
 - name: a short name for the object, including the brand and model if printed on it
-- description: one sentence describing only the object itself
+- description: one sentence describing only the object itself, starting with the object (for example, "Grey over-ear headphones with..."), not with "This is" or "These are"
 - tags: 3 to 5 lowercase keywords someone might search to find this object, including other common names for it
 
 Rules:
