@@ -27,6 +27,7 @@ Take a photo of an item, let AI fill in a name, description, and tags, and save 
 ## Getting Started
 
 You need Python 3.11 or newer.
+The commands below assume the virtual environment from SETUP.md is activated (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux).
 
 ### 1. Install the dependencies
 
